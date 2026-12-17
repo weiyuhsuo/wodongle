@@ -1,5 +1,5 @@
 ---
-name: shuo-ren-hua
+name: wodongle
 description: "Re-explain a confusing technical concept in clear, rigorous Chinese without math formula dumps or childish metaphors. Combines Concreteness Fading, analogy breakdown guards, and ASD-STE100 plain-action syntax."
 disable-model-invocation: true
 ---
