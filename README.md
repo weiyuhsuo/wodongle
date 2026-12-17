@@ -6,7 +6,7 @@
 
 这个项目的灵感来自 Matt Pocock 开源的 [`mattpocock/skills`](https://github.com/mattpocock/skills) 里的 `/wait-what`。原版只有一句话，让模型改用国际航空维修手册标准 **ASD-STE100（Simplified Technical English）** 重新解释。这套标准原本写给飞机维修工程师看，讲究短句、主动语态、一词一义，直接把具体操作说清楚。
 
-实测发现，把原版 `/wait-what` 直接放进中文技术对话里，GPT-6.3-Astra、Claude Opus 5.5 和 Gemini 4 Carbon 三家会全部切回英语回复。`shuo-ren-hua` 按中文阅读习惯重写了这套规则：拆长定语、把抽象名词改成具体动作、禁止强行打比方、控篇幅，方便你真正学懂概念，同时不丢关键逻辑。
+实测发现，直接把原版 `/wait-what` 放进中文对话，GPT-6.3-Astra、Claude Opus 5.5 和 Gemini 4 Carbon 三家都会直接切成英文回答，中文场景用不了。因此 `shuo-ren-hua` 按中文阅读习惯重写了这套规则：拆长定语、把抽象名词改成具体动作、禁止强行打比方、控篇幅，方便你真正学懂概念，同时不丢关键逻辑。
 
 ## 安装与用法
 
@@ -36,7 +36,7 @@ npx skills add weiyuhsuo/shuo-ren-hua
 
 > **Transformer 里的 Q、K、V 矩阵分别是什么东西？**
 
-在统一 `medium` 推理档位下，让三款主流模型各生成一份默认首答，再基于同一份首答分别做三种追问，对比如下：
+在统一 `medium` 推理档位下，让三款主流模型各生成一份默认首答，再基于同一份首答对比「直接喊说人话」和「使用 `shuo-ren-hua`」（原版 `/wait-what` 三家都会直接切回英文回答，下表不再重复列出）：
 
 <table>
   <thead>
@@ -50,7 +50,7 @@ npx skills add weiyuhsuo/shuo-ren-hua
   </thead>
   <tbody>
     <tr>
-      <td rowspan="4"><b>GPT-6.3-Astra</b></td>
+      <td rowspan="3"><b>GPT-6.3-Astra</b></td>
       <td>默认首答</td>
       <td align="right">905</td>
       <td align="right">2.5%</td>
@@ -63,19 +63,13 @@ npx skills add weiyuhsuo/shuo-ren-hua
       <td>讲「微信群修电脑」，漏掉权重矩阵和「多个 V 加权相加」，听着像直接查表取出</td>
     </tr>
     <tr>
-      <td>原版 <code>/wait-what</code></td>
-      <td align="right">313 词</td>
-      <td align="right">0%</td>
-      <td>直接切成英文回答</td>
-    </tr>
-    <tr>
       <td><b><code>shuo-ren-hua</code></b></td>
       <td align="right"><b>617</b></td>
       <td align="right"><b>0%</b></td>
       <td><b>中文直给，无多余比喻，从参数矩阵到四步计算全部讲清</b></td>
     </tr>
     <tr>
-      <td rowspan="4"><b>Claude Opus 5.5</b></td>
+      <td rowspan="3"><b>Claude Opus 5.5</b></td>
       <td>默认首答</td>
       <td align="right">757</td>
       <td align="right">0%</td>
@@ -88,19 +82,13 @@ npx skills add weiyuhsuo/shuo-ren-hua
       <td>讲「开会 + 转换机器」，省掉核心计算步骤，容易把参数矩阵和算出的结果混在一起</td>
     </tr>
     <tr>
-      <td>原版 <code>/wait-what</code></td>
-      <td align="right">542 词</td>
-      <td align="right">0%</td>
-      <td>直接切成英文回答</td>
-    </tr>
-    <tr>
       <td><b><code>shuo-ren-hua</code></b></td>
       <td align="right"><b>615</b></td>
       <td align="right"><b>0%</b></td>
       <td><b>中文直给，无多余比喻，点积 / 缩放 / softmax / 加权求和全保留</b></td>
     </tr>
     <tr>
-      <td rowspan="4"><b>Gemini 4 Carbon</b></td>
+      <td rowspan="3"><b>Gemini 4 Carbon</b></td>
       <td>默认首答</td>
       <td align="right">645</td>
       <td align="right">18.5%</td>
@@ -111,12 +99,6 @@ npx skills add weiyuhsuo/shuo-ren-hua
       <td align="right">722</td>
       <td align="right">7.7%</td>
       <td>讲「派对相亲」，直接讲错原理（错称共用向量就「只能关注自己」）</td>
-    </tr>
-    <tr>
-      <td>原版 <code>/wait-what</code></td>
-      <td align="right">424 词</td>
-      <td align="right">0%</td>
-      <td>直接切成英文回答</td>
     </tr>
     <tr>
       <td><b><code>shuo-ren-hua</code></b></td>
