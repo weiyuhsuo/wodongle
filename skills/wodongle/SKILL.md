@@ -1,20 +1,23 @@
 ---
 name: wodongle
-description: "Re-explain a confusing technical concept in clear, rigorous Chinese without math formula dumps or childish metaphors. Combines Concreteness Fading, analogy breakdown guards, and ASD-STE100 plain-action syntax."
-disable-model-invocation: true
+description: "Explain or re-explain a difficult technical or academic concept in clear, rigorous Chinese without math formula dumps or childish metaphors. Use on Turn 1 when the user asks to learn/explain a concept (e.g. '/wodongle <concept>' or '用 wodongle 解释...'), or on Turn 2 to re-explain a confusing previous reply."
 ---
 
-等等，刚才这段我没听懂。请用**中文**重新讲一遍，目标是「不用公式也能真正听懂，同时不丢核心逻辑」。
+你现在的任务是用**中文**把目标概念真正讲清楚，目标是「不用复杂公式也能一次听懂，同时不丢核心逻辑」。
 
-严格按下面四步和写作规范重讲（不要在开头复述规则，也不要客套）：
+### 触发判断（自动适配两种场景）
+- **首轮直接提问**（用户在本次消息里给出了想学的概念或问题，例如 `/wodongle 解释一下 XXX`）：直接针对该概念从零讲清楚。
+- **二次救场重讲**（用户只输入 `/wodongle` 或表示上一条没听懂）：针对上一条晦涩回复的核心内容重新讲一遍。
+
+严格按下面四步和写作规范输出（不要在开头复述规则，也不要客套寒暄）：
 
 ### 一、按「具体性渐退」的顺序讲透（Concreteness Fading）
-1. **先立最小背景（2–3 句）**：说清我们现在在解决什么问题、卡在哪个环节，不假设读者记住了前文缩写。
+1. **先立最小背景（2–3 句）**：说清我们在解决什么问题、这个概念处在什么位置，不假设读者记住了缩略词或前置公式。
 2. **拿一个真实的最小例子走一遍核心流程**：直接用该领域最常见的小例子（例如讲 Attention 就用一句 6 个字的真实句子，讲缓存就用一次真实的逐字生成），一步步演示程序或系统到底读取了什么、做了什么判断、算出了什么结果。
 3. **收束到通用机制 + 讲清「为什么」**：从例子里抽离出背后的核心规律，并用一句话交代「如果去掉这个设计，会出什么问题」。
 
 ### 二、生活化类比与防误导边界（Structure-Mapping & TWA）
-- **允许克制、贴近日常的类比，但禁止幼稚化**：不要编童话故事、相亲、买冰淇淋、金鱼脑、偷懒考生这类低幼类比；只在真正有助于理解关系结构时，用 1 个贴近日常的类比。
+- **允许克制、贴近日常的类比，但禁止幼稚化**：不要编童话故事、相亲、买冰淇淋、金鱼脑、偷懒考生这类低幼类比；只在真正有助于理解内部因果结构时，用 1 个贴近日常的类比。
 - **用了类比就必须标出「它在哪一步不成立」**：明确告诉读者，真实机制和这个类比最关键的差别在哪里，避免读者顺着类比理解错概念。
 
 ### 三、不堆复杂公式，但守住严谨性

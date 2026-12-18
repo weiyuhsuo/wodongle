@@ -18,7 +18,13 @@
 npx skills add weiyuhsuo/wodongle
 ```
 
-也可以直接把仓库里的 [`SKILL.md`](./SKILL.md)（或 [`skills/wodongle/SKILL.md`](./skills/wodongle/SKILL.md)）复制到你的技能目录。对话里遇到模型讲得听不懂时，直接调用 `/wodongle`。如果项目里有 `GLOSSARY.md` 或术语表，模型会优先沿用里面的词。
+也可以直接把仓库里的 [`SKILL.md`](./SKILL.md)（或 [`skills/wodongle/SKILL.md`](./skills/wodongle/SKILL.md)）复制到你的技能目录。这个 Skill 同时支持两种触发方式：
+
+1. 第一轮直接提问（推荐，不用先挨一遍晦涩首答）。直接发 `/wodongle 解释一下 Transformer 里的 Q、K、V 矩阵`，或者直接说「用 `wodongle` 给我讲清 KV Cache」。
+2. 聊到一半听不懂救场。AI 刚讲了一段太抽象的话，直接发 `/wodongle`，它会自动把上一条回复按同一套流程重讲一遍。
+3. 和一问一答工具互补。先用 `wodongle` 一次拿到逻辑完整的全面解释，省掉前面反复拉扯的时间；如果还想彻底吃透，下一轮再接着追问或开 `/grill-me` 让 AI 反向考你。
+
+如果项目里有 `GLOSSARY.md` 或术语表，模型会优先沿用里面的词。
 
 ## 三模型实测对比
 
